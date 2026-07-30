@@ -1,8 +1,10 @@
 from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
 from typing import Optional
+import uvicorn
 
-from schemas import STaskAdd 
+
+from schemas import STaskAdd
 
 
 app = FastAPI()
@@ -41,6 +43,7 @@ fake_tasks_db = [
 @app.post("/tasks")
 async def add_task(task: STaskAdd):
     return {"message": "Задача получена", "data": task}
+
 
 @app.get("/tasks")
 async def get_tasks(limit: int = 10, offset: int = 0, keyword: str | None = None):
