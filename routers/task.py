@@ -1,6 +1,8 @@
 from fastapi import APIRouter, HTTPException, status
 from typing import List
 from schemas.task import Task, TaskCreate, TaskUpdate
+from database import SessionDep
+
 
 router = APIRouter(prefix="/tasks", tags=["tasks"])
 
@@ -9,12 +11,12 @@ tasks_db = []
 task_counter = 1
 
 @router.get("/", response_model=List[Task])
-async def get_all_tasks():
+async def get_all_tasks(session: SessionDep,):
     """Получить список всех задач"""
     return tasks_db
 
 @router.get("/{task_id}", response_model=Task)
-async def get_task(task_id: int):
+async def get_task(task_id: int, session: SessionDep,):
     """Получить задачу по ID"""
     for task in tasks_db:
         if task.id == task_id:
@@ -25,7 +27,9 @@ async def get_task(task_id: int):
     )
 
 @router.post("/", response_model=Task, status_code=status.HTTP_201_CREATED)
-async def create_task(task: TaskCreate):
+async def create_task(task: TaskCreate,
+    session: SessionDep,
+    ):
     """Создать новую задачу"""
     global task_counter
     
@@ -40,7 +44,7 @@ async def create_task(task: TaskCreate):
     return new_task
 
 @router.put("/{task_id}", response_model=Task)
-async def update_task(task_id: int, task_update: TaskUpdate):
+async def update_task(task_id: int, task_update: TaskUpdate,session: SessionDep,):
     """Обновить задачу"""
     for i, task in enumerate(tasks_db):
         if task.id == task_id:
@@ -59,7 +63,7 @@ async def update_task(task_id: int, task_update: TaskUpdate):
     )
 
 @router.delete("/{task_id}", status_code=status.HTTP_204_NO_CONTENT)
-async def delete_task(task_id: int):
+async def delete_task(task_id: int,session: SessionDep,):
     """Удалить задачу"""
     for i, task in enumerate(tasks_db):
         if task.id == task_id:
@@ -72,6 +76,6 @@ async def delete_task(task_id: int):
     )
 
 @router.delete("/", status_code=status.HTTP_204_NO_CONTENT)
-async def delete_all_tasks():
+async def delete_all_tasks(session: SessionDep,):
     """Удалить все задачи"""
     tasks_db.clear()
