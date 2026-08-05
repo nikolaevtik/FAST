@@ -1,41 +1,30 @@
-# s = "Век живи, век учись - дураком помрешь."
-# import math
-# print(s.startswith("дурак", 22)) 
-# print("RpJO5CMaN"[::-1].istitle()) 
-# print("RpJO5CMaN"[::-2]) 
-# print(bool(1))
-# print(True * (True + True) ** 4 )
-# my_dict = dict(([5, 'fifth'], [6, 'sixth']))
-# print(my_dict)
-# tp = (1,2, [3,4,5])
-# dc = {str(tp): "кортеж"}
-# print(dc)
-# print(math)
-# print(str(math))
+folder_system = {
+    'My': ['Cartoons', 'Films', 'Series',],
+    'Cartoons': ['Bolt (2008)', 'Ben 10 (2005)','Finding Nemo (2003)',],
+    'Films': [
+        'Joker (2019)', 'Wonka (2023)',
+        'Gone Girl (2014)',
+    ],
+    'Series': [
+        'Stranger Things (2016-2025)',
+        'Fallout (2024-)',
+        'Chernobyl (2019)',
+    ],
+}
 
-# d = {1:'1', 0:'0',2:'2'}
-# if 1 in d:
-#     print('YES')
-# if (not 1) in d:
-#     print('YES')    
-# if 3 not in d:
-#     print('YES')        
-# if (not 1) not in d:
-#     print('YES')
-# else:
-#     print('NO')          
-
-# heights = {'Mbappé': 1.8, 'Sommer': 1.83, 'Cheryshev': 1.79, 'Foden': 1.71}
-# print(min(heights))
-# print(max(heights))
-
-# keypad = (' ', '.,?!:', 'ABC', 'DEF', 'GHI',
-#           'JKL', 'MNO', 'PQRS', 'TUV', 'WXYZ')
-
-# # Создаём кэш для мгновенного доступа
-# cache = {c: str(i) * (s.index(c) + 1) 
-#          for i, s in enumerate(keypad) 
-#          for c in s}
-# print(cache)
-# print(''.join(cache.get(c, '') for c in input().upper()))
-print('a    b'.split('a '))
+def is_subfolder(folder_dict: dict, subfolder: str, folder: str):
+    """Проверяет, является ли subfolder подпапкой folder"""
+    
+    def inner(subfolder: str, folder: str):
+        # Проверяем, есть ли subfolder в списке подпапок для folder
+        children = folder_dict.get(folder, [])
+        return subfolder in children
+    
+    return inner(subfolder, folder)            
+            
+            
+print(is_subfolder(
+    folder_system,
+    'Fallout (2024-)',
+    'My',
+))
