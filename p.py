@@ -1,2 +1,11 @@
-s = list(map(int, input()))
-print(["К сожалению, вы не выиграли","Вы выиграли!"][sum(s[:3]) == sum(s[3:])])
+code = "19842111651492132146"
+print(code.split("1"))
+
+
+
+"applebananacherry".split("a")
+
+";".split(";")
+
+"text".split("")
+
